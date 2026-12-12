@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دكان لمنتجات عسل النحل | عسل طبيعي 100%</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #b45309;      /* عسلي دافئ */
+      --primary-dark: #78350f; /* بني خشبي */
+      --accent: #15803d;       /* أخضر واتساب/طبيعي */
+      --bg: #fffdf5;           /* كريمي فاتح */
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #f3e8d2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 80px; }
+    a { text-decoration: none; color: inherit; }
+
+    /* الشريط العلوي */
+    .top-bar {
+      background: var(--primary-dark); color: #fff; text-align: center;
+      padding: 8px 12px; font-size: 13px; font-weight: 600;
+    }
+
+    /* الهيدر */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 253, 245, 0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-size: 20px; font-weight: 800; color: var(--primary-dark); display: flex; align-items: center; gap: 8px; }
+    .cart-btn {
+      background: var(--primary); color: #fff; border: none; border-radius: 999px;
+      padding: 8px 16px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px;
+      font-size: 14px;
+    }
+    .cart-count {
+      background: #fff; color: var(--primary-dark); border-radius: 50%;
+      width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 800;
+    }
+
+    /* الهيرو */
+    .hero {
+      position: relative; text-align: center; color: #fff;
+      background: linear-gradient(rgba(45, 22, 6, 0.72), rgba(45, 22, 6, 0.78)), url('الخلفية.jpeg') center/cover no-repeat;
+      padding: 64px 20px;
+    }
+    .hero h1 { font-size: clamp(26px, 5vw, 42px); font-weight: 800; margin-bottom: 12px; }
+    .hero p { max-width: 600px; margin: 0 auto 24px; font-size: 16px; color: #fef3c7; }
+    .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 10px; font-weight: 700; border: none; cursor: pointer; font-size: 15px;
+    }
+    .btn-primary { background: #d97706; color: #fff; }
+    .btn-whatsapp { background: var(--accent); color: #fff; }
+
+    /* المميزات */
+    .features {
+      max-width: 1100px; margin: -24px auto 32px; padding: 0 16px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;
+      position: relative; z-index: 2;
+    }
+    .feature-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px; text-align: center; box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+      font-size: 14px; font-weight: 700; color: var(--primary-dark);
+    }
+
+    /* الحاوية والأقسام */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+    .section-title { text-align: center; font-size: 26px; font-weight: 800; color: var(--primary-dark); margin: 36px 0 16px; }
+
+    /* أزرار الفلترة */
+    .tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+    .tab {
+      background: #fff; border: 1px solid var(--border); padding: 8px 18px; border-radius: 999px;
+      cursor: pointer; font-weight: 700; color: var(--primary-dark); font-size: 14px;
+    }
+    .tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* شبكة المنتجات */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+      box-shadow: 0 4px 14px rgba(120, 53, 15, 0.06);
+    }
+    .card-img { width: 100%; height: 220px; object-fit: cover; background: #fef3c7; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
+    .badge {
+      display: inline-block; align-self: flex-start; font-size: 11px; font-weight: 700;
+      background: #fef3c7; color: var(--primary-dark); padding: 2px 10px; border-radius: 999px;
+    }
+    .card h3 { font-size: 17px; font-weight: 800; color: var(--text); }
+    .card p { font-size: 13px; color: var(--muted); flex: 1; }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .price { font-size: 18px; font-weight: 800; color: var(--primary); }
+    .price small { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .add-btn {
+      background: var(--primary-dark); color: #fff; border: none; border-radius: 8px;
+      padding: 8px 14px; font-weight: 700; cursor: pointer; font-size: 13px;
+    }
+    .add-btn:hover { background: var(--primary); }
+
+    /* نموذج الطلب والسلة */
+    .checkout-box {
+      background: #fff; border: 2px solid var(--border); border-radius: 18px;
+      padding: 24px; margin-top: 40px; max-width: 720px; margin-inline: auto;
+      box-shadow: 0 8px 24px rgba(120, 53, 15, 0.08);
+    }
+    .cart-items { margin-bottom: 20px; border-bottom: 1px dashed var(--border); padding-bottom: 16px; }
+    .cart-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid #faf5eb;
+    }
+    .qty-ctrl { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--border);
+      background: #fffdf5; font-weight: 800; cursor: pointer;
+    }
+    .total-row {
+      display: flex; justify-content: space-between; font-size: 20px; font-weight: 800;
+      color: var(--primary-dark); margin-top: 12px;
+    }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+    .field label { font-size: 13px; font-weight: 700; color: var(--primary-dark); }
+    .field input, .field select, .field textarea {
+      padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--primary); }
+
+    /* زر واتساب عائم */
+    .wa-float {
+      position: fixed; bottom: 20px; left: 20px; z-index: 99;
+      background: var(--accent); color: #fff; padding: 12px 18px; border-radius: 999px;
+      font-weight: 700; box-shadow: 0 6px 16px rgba(21, 128, 61, 0.35);
+    }
+    footer { text-align: center; padding: 28px 16px; color: var(--muted); font-size: 13px; margin-top: 40px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">🚚 شحن لجميع المحافظات | 🤝 الدفع عند الاستلام | 🍯 عسل نحل طبيعي 100%</div>
+
+  <header>
+    <div class="logo">🍯 دكان لمنتجات عسل النحل</div>
+    <button class="cart-btn" onclick="document.getElementById('checkout').scrollIntoView({behavior:'smooth'})">
+      السلة 🛒 <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <h1>عسل نحل طبيعي 100% من الخلية لباب بيتك</h1>
+    <p>أجود أنواع العسل الطبيعي، خلطات المكسرات الفاخرة، وتركيبات المناعة والطاقة والطحينة الخام.. جودة مضمونة والدفع عند الاستلام.</p>
+    <div class="hero-actions">
+      <a href="#products" class="btn btn-primary">تصفح المنتجات 👇</a>
+      <a href="https://wa.me/201016180465" target="_blank" class="btn btn-whatsapp">تواصل واتساب 💬</a>
+    </div>
+  </section>
+
+  <div class="features">
+    <div class="feature-card">🍯 طبيعي 100% بدون سكر</div>
+    <div class="feature-card">❄️ فرز على البارد</div>
+    <div class="feature-card">🚚 شحن لكل مصر</div>
+    <div class="feature-card">🤝 الدفع عند الاستلام</div>
+  </div>
+
+  <main class="container" id="products">
+    <h2 class="section-title">منتجات الدكان</h2>
+
+    <div class="tabs">
+      <button class="tab active" onclick="filterProducts('all', this)">الكل</button>
+      <button class="tab" onclick="filterProducts('honey', this)">العسل الطبيعي</button>
+      <button class="tab" onclick="filterProducts('mix', this)">المكسرات والتركيبات</button>
+      <button class="tab" onclick="filterProducts('tahini', this)">الطحينة</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+
+    <!-- قسم السلة والطلب السريع -->
+    <section class="checkout-box" id="checkout">
+      <h2 class="section-title" style="margin-top:0;">🛒 سلة المشتريات والطلب السريع</h2>
+      
+      <div class="cart-items" id="cartItems">
+        <p style="text-align:center; color:#6b7280;">السلة فارغة حالياً.. اختر منتجاتك من الأعلى</p>
+      </div>
+
+      <form id="orderForm" onsubmit="sendToWhatsApp(event)">
+        <div class="form-grid">
+          <div class="field">
+            <label>الاسم بالكامل *</label>
+            <input type="text" id="custName" required placeholder="مثال: أحمد محمد" />
+          </div>
+          <div class="field">
+            <label>رقم الموبايل *</label>
+            <input type="tel" id="custPhone" required placeholder="010xxxxxxxx" />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label>المحافظة *</label>
+            <select id="custGov" required>
+              <option value="">اختر المحافظة</option>
+              <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option>
+              <option>القليوبية</option><option>الدقهلية</option><option>الشرقية</option>
+              <option>الغربية</option><option>المنوفية</option><option>البحيرة</option>
+              <option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option>
+              <option>الإسماعيلية</option><option>السويس</option><option>الفيوم</option>
+              <option>بني سويف</option><option>المنيا</option><option>أسيوط</option>
+              <option>سوهاج</option><option>قنا</option><option>الأقصر</option>
+              <option>أسوان</option><option>البحر الأحمر</option><option>مطروح</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>العنوان بالتفصيل *</label>
+            <input type="text" id="custAddress" required placeholder="الشارع، رقم العمارة، علامة مميزة" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>ملاحظات إضافية (اختياري)</label>
+          <textarea id="custNotes" rows="2" placeholder="أي تفاصيل للطلب أو موعد التوصيل المناسب"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-whatsapp" style="width:100%; font-size:17px;">
+          تأكيد الطلب وإرساله عبر واتساب ✅
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <a href="https://wa.me/201016180465" target="_blank" class="wa-float">💬 واتساب: 01016180465</a>
+
+  <footer>
+    <p>© 2026 دكان لمنتجات عسل النحل — جميع الحقوق محفوظة | للطلبات والاستفسار: 01016180465</p>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "201016180465";
+
+    const products = [
+      { id: 1, name: "عسل السدر المصري", price: 650, unit: "كيلو", cat: "honey", badge: "الأكثر طلباً", desc: "عسل سدر جبلي مصري نقي 100% بجودة فائقة.", img: "سدر جبلي.jpeg" },
+      { id: 2, name: "عسل السدر الملكي", price: 800, unit: "كيلو", cat: "honey", badge: "فاخر VIP", desc: "أجود فرزة سدر ملكي بطعم غني وقيمة غذائية عالية.", img: "سدر ملكي.jpeg" },
+      { id: 3, name: "عسل برسيم حجازي", price: 250, unit: "كيلو", cat: "honey", badge: "طبيعي 100%", desc: "عسل برسيم حجازي خفيف ومثالي للاستخدام اليومي وللأطفال.", img: "عسل برسيم.jpeg" },
+      { id: 4, name: "عسل برسيم بلدي", price: 250, unit: "كيلو", cat: "honey", badge: "طبيعي 100%", desc: "عسل زهرة البرسيم البلدي الأصلي بنكهة هادئة.", img: "عسل.jpeg" },
+      { id: 5, name: "عسل بالمكسرات الفاخرة", price: 500, unit: "كيلو", cat: "mix", badge: "طاقة وحيوية", desc: "عسل طبيعي محشو بالكاجو وعين الجمل واللوز والبندق.", img: "مكسرات_2.jpeg" },
+      { id: 6, name: "عسل مكسرات اقتصادي", price: 400, unit: "كيلو", cat: "mix", badge: "ممتاز", desc: "تشكيلة مكسرات لذيذة مغمورة في العسل الطبيعي.", img: "عسل بالمكسرات.jpeg" },
+      { id: 7, name: "تركيبة المناعة الفائقة", price: 550, unit: "كيلو", cat: "mix", badge: "تحضير بالطلب", desc: "خلطة طبيعية لدعم المناعة (عسل، غذاء ملكات، بروبليس، حبوب لقاح).", img: "تركيبة المناعة.jpeg" },
+      { id: 8, name: "تركيبة زيادة الوزن (عسل)", price: 500, unit: "كيلو", cat: "mix", badge: "تحضير بالطلب", desc: "تركيبة عسل طبيعية غنية لزيادة الوزن والنشاط بطريقة صحية.", img: "زيادة وزن عسل.jpeg" },
+      { id: 9, name: "تركيبة زيادة الوزن طحينة وتمر VIP", price: 300, unit: "كيلو", cat: "tahini", badge: "VIP", desc: "مزيج فاخر من الطحينة الخام والتمر والعسل لزيادة الوزن والطاقة.", img: "مكس عسل وطحينة VIP.jpeg" },
+      { id: 10, name: "طحينة سمسم خام فاخرة", price: 150, unit: "كيلو", cat: "tahini", badge: "خام 100%", desc: "طحينة سمسم صافية بدون أي إضافات أو دقيق.", img: "طحينة.jpeg" }
+    ];
+
+    let cart = [];
+
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('productGrid');
+      const list = filter === 'all' ? products : products.filter(p => p.cat === filter);
+      grid.innerHTML = list.map(p => `
+        <article class="card">
+          <img class="card-img" src="${p.img}" alt="${p.name}" onerror="this.src='عسل.jpeg'" />
+          <div class="card-body">
+            <span class="badge">${p.badge}</span>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+            <div class="card-foot">
+              <div class="price">${p.price} <small>ج / ${p.unit}</small></div>
+              <button class="add-btn" onclick="addToCart(${p.id})">أضف للسلة +</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterProducts(cat, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(cat);
+    }
+
+    function addToCart(id) {
+      const item = cart.find(i => i.id === id);
+      if (item) item.qty++;
+      else cart.push({ ...products.find(p => p.id === id), qty: 1 });
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('cartCount').innerText = count;
+      const box = document.getElementById('cartItems');
+
+      if (cart.length === 0) {
+        box.innerHTML = '<p style="text-align:center; color:#6b7280;">السلة فارغة حالياً.. اختر منتجاتك من الأعلى</p>';
+        return;
+      }
+
+      const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+      box.innerHTML = cart.map(i => `
+        <div class="cart-row">
+          <div>
+            <strong>${i.name}</strong><br>
+            <small style="color:#6b7280;">${i.price} ج × ${i.qty} = ${i.price * i.qty} ج</small>
+          </div>
+          <div class="qty-ctrl">
+            <button type="button" class="qty-btn" onclick="changeQty(${i.id}, -1)">-</button>
+            <strong>${i.qty}</strong>
+            <button type="button" class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('') + `<div class="total-row"><span>الإجمالي:</span><span>${total} جنيه</span></div>`;
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      if (cart.length === 0) {
+        alert("من فضلك أضف منتج واحد على الأقل إلى السلة أولاً 🍯");
+        return;
+      }
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const gov = document.getElementById('custGov').value;
+      const address = document.getElementById('custAddress').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+      const total = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+
+      let msg = `🍯 *طلب جديد من دكان لمنتجات عسل النحل* 🍯\n\n`;
+      msg += `*المنتجات المطلوبة:*\n`;
+      cart.forEach(i => { msg += `▫️ ${i.name} (الكمية: ${i.qty}) — ${i.price * i.qty} ج\n`; });
+      msg += `\n💰 *الإجمالي:* ${total} جنيه (الدفع عند الاستلام)\n\n`;
+      msg += `👤 *الاسم:* ${name}\n`;
+      msg += `📱 *الموبايل:* ${phone}\n`;
+      msg += `📍 *المحافظة:* ${gov}\n`;
+      msg += `🏠 *العنوان:* ${address}\n`;
+      if (notes) msg += `📝 *ملاحظات:* ${notes}\n`;
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
